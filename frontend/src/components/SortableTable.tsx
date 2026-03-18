@@ -33,7 +33,7 @@ export default function SortableTable<T extends Record<string, any>>({ columns, 
             {columns.map((col) => (
               <th
                 key={col.key}
-                className={`px-6 py-4 text-left text-xs font-semibold text-text-muted uppercase tracking-wider ${
+                className={`px-4 sm:px-6 py-3 sm:py-4 text-left text-xs font-semibold text-text-muted uppercase tracking-wider ${
                   col.sortable !== false ? 'cursor-pointer select-none hover:text-text-secondary' : ''
                 }`}
                 onClick={() => col.sortable !== false && handleSort(col.key)}
@@ -53,7 +53,7 @@ export default function SortableTable<T extends Record<string, any>>({ columns, 
         <tbody>
           {data.length === 0 ? (
             <tr>
-              <td colSpan={columns.length} className="px-6 py-12 text-center text-text-muted text-sm">
+              <td colSpan={columns.length} className="px-4 sm:px-6 py-12 text-center text-text-muted text-sm">
                 No data found
               </td>
             </tr>
@@ -64,7 +64,7 @@ export default function SortableTable<T extends Record<string, any>>({ columns, 
                 className="border-b border-border-subtle last:border-b-0 hover:bg-surface-hover transition"
               >
                 {columns.map((col) => (
-                  <td key={col.key} className="px-6 py-4 whitespace-nowrap text-sm text-text-primary">
+                  <td key={col.key} className="px-4 sm:px-6 py-3 sm:py-4 whitespace-nowrap text-sm text-text-primary">
                     {col.render ? col.render(row) : row[col.key] ?? '---'}
                   </td>
                 ))}

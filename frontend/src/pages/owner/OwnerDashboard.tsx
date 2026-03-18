@@ -31,20 +31,20 @@ export default function OwnerDashboard() {
       <div className="space-y-6">
         {stores.map((store) => (
           <div key={store.id} className="bg-surface-card rounded-2xl border border-border-subtle overflow-hidden">
-            <div className="p-6">
-              <div className="flex justify-between items-start">
-                <div className="space-y-2">
-                  <h3 className="text-lg font-bold text-text-primary">{store.name}</h3>
+            <div className="p-4 sm:p-6">
+              <div className="flex flex-col sm:flex-row justify-between items-start gap-4">
+                <div className="space-y-2 min-w-0">
+                  <h3 className="text-lg font-bold text-text-primary truncate">{store.name}</h3>
                   <div className="flex items-center gap-1.5 text-text-secondary text-sm">
-                    <Mail size={14} className="text-text-muted" />
-                    {store.email}
+                    <Mail size={14} className="text-text-muted shrink-0" />
+                    <span className="truncate">{store.email}</span>
                   </div>
                   <div className="flex items-center gap-1.5 text-text-secondary text-sm">
-                    <MapPin size={14} className="text-text-muted" />
-                    {store.address}
+                    <MapPin size={14} className="text-text-muted shrink-0" />
+                    <span className="truncate">{store.address}</span>
                   </div>
                 </div>
-                <div className="text-right">
+                <div className="sm:text-right shrink-0">
                   <div className="flex items-center gap-2">
                     <Star size={24} className="text-accent fill-accent" />
                     <span className="text-3xl font-bold text-accent">
@@ -57,33 +57,33 @@ export default function OwnerDashboard() {
             </div>
 
             {store.ratings.length > 0 ? (
-              <div className="border-t border-border-subtle">
+              <div className="border-t border-border-subtle overflow-x-auto">
                 <table className="min-w-full">
                   <thead>
                     <tr className="border-b border-border-subtle">
-                      <th className="px-6 py-3 text-left text-xs font-semibold text-text-muted uppercase tracking-wider">User</th>
-                      <th className="px-6 py-3 text-left text-xs font-semibold text-text-muted uppercase tracking-wider">Email</th>
-                      <th className="px-6 py-3 text-left text-xs font-semibold text-text-muted uppercase tracking-wider">Rating</th>
-                      <th className="px-6 py-3 text-left text-xs font-semibold text-text-muted uppercase tracking-wider">Date</th>
+                      <th className="px-4 sm:px-6 py-3 text-left text-xs font-semibold text-text-muted uppercase tracking-wider">User</th>
+                      <th className="px-4 sm:px-6 py-3 text-left text-xs font-semibold text-text-muted uppercase tracking-wider hidden sm:table-cell">Email</th>
+                      <th className="px-4 sm:px-6 py-3 text-left text-xs font-semibold text-text-muted uppercase tracking-wider">Rating</th>
+                      <th className="px-4 sm:px-6 py-3 text-left text-xs font-semibold text-text-muted uppercase tracking-wider">Date</th>
                     </tr>
                   </thead>
                   <tbody>
                     {store.ratings.map((r) => (
                       <tr key={r.id} className="border-b border-border-subtle last:border-b-0 hover:bg-surface-hover transition">
-                        <td className="px-6 py-4 text-sm text-text-primary font-medium">
+                        <td className="px-4 sm:px-6 py-3 sm:py-4 text-sm text-text-primary font-medium">
                           <span className="flex items-center gap-2">
-                            <User size={14} className="text-text-muted" /> {r.user.name}
+                            <User size={14} className="text-text-muted shrink-0" /> <span className="truncate">{r.user.name}</span>
                           </span>
                         </td>
-                        <td className="px-6 py-4 text-sm text-text-secondary">{r.user.email}</td>
-                        <td className="px-6 py-4 text-sm">
+                        <td className="px-4 sm:px-6 py-3 sm:py-4 text-sm text-text-secondary hidden sm:table-cell">{r.user.email}</td>
+                        <td className="px-4 sm:px-6 py-3 sm:py-4 text-sm">
                           <span className="flex items-center gap-1.5 text-accent font-bold">
-                            <Star size={14} className="fill-accent" /> {r.value} / 5
+                            <Star size={14} className="fill-accent" /> {r.value}/5
                           </span>
                         </td>
-                        <td className="px-6 py-4 text-sm text-text-secondary">
+                        <td className="px-4 sm:px-6 py-3 sm:py-4 text-sm text-text-secondary">
                           <span className="flex items-center gap-1.5">
-                            <Calendar size={14} className="text-text-muted" />
+                            <Calendar size={14} className="text-text-muted shrink-0" />
                             {new Date(r.createdAt).toLocaleDateString()}
                           </span>
                         </td>

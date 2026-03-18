@@ -61,13 +61,13 @@ export default function StoreList() {
 
   return (
     <Layout>
-      <div className="flex justify-between items-center mb-6">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-6">
         <div>
           <p className="text-text-muted text-sm">Manage all stores in the platform</p>
         </div>
         <button
           onClick={() => setShowAdd(true)}
-          className="bg-accent text-surface px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-accent-hover transition flex items-center gap-2"
+          className="bg-accent text-surface px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-accent-hover transition flex items-center gap-2 shrink-0"
         >
           <Plus size={16} /> Add Store
         </button>

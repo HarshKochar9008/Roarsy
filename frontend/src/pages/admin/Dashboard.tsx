@@ -5,10 +5,8 @@ import {
   Users,
   Store,
   Star,
-  Eye,
   TrendingUp,
   TrendingDown,
-  MoreHorizontal,
 } from 'lucide-react';
 import {
   BarChart,
@@ -18,8 +16,6 @@ import {
   CartesianGrid,
   Tooltip,
   ResponsiveContainer,
-  LineChart,
-  Line,
   PieChart,
   Pie,
   Cell,
@@ -31,44 +27,25 @@ interface Stats {
   totalRatings: number;
 }
 
-const expensesData = [
-  { day: 'Mon', amount: 180000 },
-  { day: 'Tue', amount: 250000 },
-  { day: 'Wed', amount: 150000 },
-  { day: 'Thu', amount: 280000 },
-  { day: 'Fri', amount: 200000 },
-  { day: 'Sat', amount: 300000 },
-  { day: 'Sun', amount: 120000 },
-];
+interface RecentUser {
+  id: string;
+  name: string;
+  email: string;
+  role: string;
+  createdAt: string;
+}
 
-const revenueData = [
-  { month: 'Jan', revenue: 350000 },
-  { month: 'Feb', revenue: 280000 },
-  { month: 'Mar', revenue: 420000 },
-  { month: 'Apr', revenue: 380000 },
-  { month: 'May', revenue: 450000 },
-  { month: 'Jun', revenue: 520000 },
-  { month: 'Jul', revenue: 600000 },
-  { month: 'Aug', revenue: 480000 },
-  { month: 'Sep', revenue: 550000 },
-  { month: 'Oct', revenue: 420000 },
-  { month: 'Nov', revenue: 380000 },
-  { month: 'Dec', revenue: 500000 },
-];
+interface TopStore {
+  id: string;
+  name: string;
+  address: string;
+  rating: number | null;
+}
 
-const trafficData = [
-  { name: 'Organic', value: 66, color: '#c8ee44' },
-  { name: 'Referral', value: 32, color: '#06b6d4' },
-  { name: 'Direct', value: 12, color: '#a855f7' },
-  { name: 'Social', value: 12, color: '#f43f5e' },
-];
-
-const recentOrders = [
-  { product: 'iPhone 14 Pro Max', id: '#696589', customer: 'Snehal Patel', price: '$1000', method: 'Maksipara', status: 'Delivery' },
-  { product: 'MacBook Pro 16"', id: '#696590', customer: 'Aarav Shah', price: '$2499', method: 'Visa Card', status: 'Pending' },
-  { product: 'AirPods Pro', id: '#696591', customer: 'Priya Desai', price: '$249', method: 'Mastercard', status: 'Delivery' },
-  { product: 'iPad Air M2', id: '#696592', customer: 'Rohan Mehta', price: '$799', method: 'PayPal', status: 'Cancelled' },
-  { product: 'Apple Watch Ultra', id: '#696593', customer: 'Ananya Gupta', price: '$899', method: 'Stripe', status: 'Delivery' },
+const roleDistribution = [
+  { name: 'Users', value: 0, color: '#22c55e' },
+  { name: 'Owners', value: 0, color: '#c8ee44' },
+  { name: 'Admins', value: 0, color: '#06b6d4' },
 ];
 
 function StatCard({ icon, iconBg, label, value, change, positive }: {
@@ -80,9 +57,9 @@ function StatCard({ icon, iconBg, label, value, change, positive }: {
   positive: boolean;
 }) {
   return (
-    <div className="bg-surface-card rounded-2xl p-5 border border-border-subtle">
+    <div className="bg-surface-card rounded-2xl p-4 sm:p-5 border border-border-subtle">
       <div className="flex items-center gap-3 mb-3">
-        <div className={`w-10 h-10 rounded-xl ${iconBg} flex items-center justify-center`}>
+        <div className={`w-10 h-10 rounded-xl ${iconBg} flex items-center justify-center shrink-0`}>
           {icon}
         </div>
         <span className="text-text-secondary text-sm font-medium">{label}</span>
@@ -98,44 +75,29 @@ function StatCard({ icon, iconBg, label, value, change, positive }: {
   );
 }
 
-function StatusBadge({ status }: { status: string }) {
-  const styles: Record<string, string> = {
-    Delivery: 'bg-positive/15 text-positive',
-    Pending: 'bg-amber-500/15 text-amber-400',
-    Cancelled: 'bg-negative/15 text-negative',
-  };
-  return (
-    <span className={`px-3 py-1 rounded-lg text-xs font-semibold ${styles[status] ?? 'bg-surface-hover text-text-secondary'}`}>
-      {status}
-    </span>
-  );
-}
-
 const CustomBarTooltip = ({ active, payload, label }: any) => {
   if (!active || !payload?.length) return null;
   return (
     <div className="bg-surface-card border border-border-subtle rounded-xl px-3 py-2 shadow-lg">
       <p className="text-text-muted text-xs">{label}</p>
-      <p className="text-text-primary text-sm font-semibold">${(payload[0].value / 1000).toFixed(0)}k</p>
-    </div>
-  );
-};
-
-const CustomLineTooltip = ({ active, payload, label }: any) => {
-  if (!active || !payload?.length) return null;
-  return (
-    <div className="bg-surface-card border border-border-subtle rounded-xl px-3 py-2 shadow-lg">
-      <p className="text-text-muted text-xs">{label}</p>
-      <p className="text-accent text-sm font-semibold">${payload[0].value.toLocaleString()}</p>
+      <p className="text-accent text-sm font-semibold">{payload[0].value} rating(s)</p>
     </div>
   );
 };
 
 export default function AdminDashboard() {
   const [stats, setStats] = useState<Stats | null>(null);
+  const [recentUsers, setRecentUsers] = useState<RecentUser[]>([]);
+  const [topStores, setTopStores] = useState<TopStore[]>([]);
 
   useEffect(() => {
     api.get('/admin/dashboard').then((r) => setStats(r.data));
+    api.get('/admin/users', { params: { sortBy: 'name', order: 'asc' } }).then((r) => {
+      setRecentUsers(r.data.slice(0, 5));
+    });
+    api.get('/admin/stores', { params: { sortBy: 'rating', order: 'desc' } }).then((r) => {
+      setTopStores(r.data.slice(0, 5));
+    });
   }, []);
 
   if (!stats) {
@@ -148,10 +110,34 @@ export default function AdminDashboard() {
     );
   }
 
+  const roleCounts = recentUsers.reduce(
+    (acc, u) => {
+      if (u.role === 'USER') acc.users++;
+      else if (u.role === 'STORE_OWNER') acc.owners++;
+      else if (u.role === 'ADMIN') acc.admins++;
+      return acc;
+    },
+    { users: 0, owners: 0, admins: 0 }
+  );
+
+  const pieData = [
+    { name: 'Users', value: roleCounts.users || 1, color: '#22c55e' },
+    { name: 'Owners', value: roleCounts.owners || 1, color: '#c8ee44' },
+    { name: 'Admins', value: roleCounts.admins || 1, color: '#06b6d4' },
+  ];
+
+  const ratingDistribution = [
+    { stars: '5★', count: 0 },
+    { stars: '4★', count: 0 },
+    { stars: '3★', count: 0 },
+    { stars: '2★', count: 0 },
+    { stars: '1★', count: 0 },
+  ];
+
   return (
     <Layout>
       {/* Stat Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-6">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 mb-6">
         <StatCard
           icon={<Users size={18} className="text-white" />}
           iconBg="bg-blue-600"
@@ -169,12 +155,12 @@ export default function AdminDashboard() {
           positive
         />
         <StatCard
-          icon={<Eye size={18} className="text-white" />}
+          icon={<Star size={18} className="text-white" />}
           iconBg="bg-emerald-500"
           label="Total Ratings"
           value={stats.totalRatings.toLocaleString()}
-          change="-0.02%"
-          positive={false}
+          change="+1.5%"
+          positive
         />
         <StatCard
           icon={<Star size={18} className="text-white" />}
@@ -186,57 +172,52 @@ export default function AdminDashboard() {
         />
       </div>
 
-      {/* Charts Row 1 */}
+      {/* Charts Row */}
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-5 mb-6">
-        {/* Expenses Activity - Bar Chart */}
-        <div className="lg:col-span-3 bg-surface-card rounded-2xl p-5 border border-border-subtle">
-          <div className="flex items-center justify-between mb-6">
-            <h3 className="text-text-primary font-semibold">Expenses Activity</h3>
-            <button className="text-xs text-text-secondary bg-surface-hover px-3 py-1.5 rounded-lg border border-border-subtle hover:text-text-primary transition">
-              Week
-            </button>
-          </div>
+        {/* Rating Distribution - Bar Chart */}
+        <div className="lg:col-span-3 bg-surface-card rounded-2xl p-4 sm:p-5 border border-border-subtle">
+          <h3 className="text-text-primary font-semibold mb-6">Rating Distribution</h3>
           <ResponsiveContainer width="100%" height={220}>
-            <BarChart data={expensesData} barSize={24}>
+            <BarChart data={ratingDistribution} barSize={32}>
               <CartesianGrid vertical={false} stroke="#2a2a3a" strokeDasharray="3 3" />
-              <XAxis dataKey="day" axisLine={false} tickLine={false} tick={{ fill: '#5a5a6e', fontSize: 12 }} />
-              <YAxis axisLine={false} tickLine={false} tick={{ fill: '#5a5a6e', fontSize: 12 }} tickFormatter={(v) => `$${v / 1000}k`} />
+              <XAxis dataKey="stars" axisLine={false} tickLine={false} tick={{ fill: '#5a5a6e', fontSize: 12 }} />
+              <YAxis axisLine={false} tickLine={false} tick={{ fill: '#5a5a6e', fontSize: 12 }} allowDecimals={false} />
               <Tooltip content={<CustomBarTooltip />} cursor={{ fill: 'rgba(200,238,68,0.05)' }} />
-              <Bar dataKey="amount" fill="#c8ee44" radius={[6, 6, 0, 0]} />
+              <Bar dataKey="count" fill="#c8ee44" radius={[6, 6, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>
 
-        {/* Traffic Channel - Donut Chart */}
-        <div className="lg:col-span-2 bg-surface-card rounded-2xl p-5 border border-border-subtle">
-          <h3 className="text-text-primary font-semibold mb-6">Traffic Channel</h3>
+        {/* User Roles - Donut Chart */}
+        <div className="lg:col-span-2 bg-surface-card rounded-2xl p-4 sm:p-5 border border-border-subtle">
+          <h3 className="text-text-primary font-semibold mb-6">User Roles</h3>
           <div className="flex items-center gap-6">
-            <div className="w-40 h-40">
+            <div className="w-36 h-36 sm:w-40 sm:h-40 shrink-0">
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
                   <Pie
-                    data={trafficData}
-                    innerRadius={45}
-                    outerRadius={72}
+                    data={pieData}
+                    innerRadius={40}
+                    outerRadius={65}
                     paddingAngle={3}
                     dataKey="value"
                     strokeWidth={0}
                   >
-                    {trafficData.map((entry, index) => (
+                    {pieData.map((entry, index) => (
                       <Cell key={index} fill={entry.color} />
                     ))}
                   </Pie>
                 </PieChart>
               </ResponsiveContainer>
             </div>
-            <div className="space-y-3 flex-1">
-              {trafficData.map((item) => (
+            <div className="space-y-3 flex-1 min-w-0">
+              {pieData.map((item) => (
                 <div key={item.name} className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: item.color }} />
-                    <span className="text-text-secondary text-sm">{item.name}</span>
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: item.color }} />
+                    <span className="text-text-secondary text-sm truncate">{item.name}</span>
                   </div>
-                  <span className="text-sm font-semibold" style={{ color: item.color }}>{item.value}%</span>
+                  <span className="text-sm font-semibold shrink-0" style={{ color: item.color }}>{item.value}</span>
                 </div>
               ))}
             </div>
@@ -244,63 +225,83 @@ export default function AdminDashboard() {
         </div>
       </div>
 
-      {/* Revenue Chart */}
-      <div className="bg-surface-card rounded-2xl p-5 border border-border-subtle mb-6">
-        <div className="flex items-center justify-between mb-6">
-          <h3 className="text-text-primary font-semibold">Revenue</h3>
-          <button className="text-xs text-text-secondary bg-surface-hover px-3 py-1.5 rounded-lg border border-border-subtle hover:text-text-primary transition">
-            Monthly
-          </button>
-        </div>
-        <ResponsiveContainer width="100%" height={240}>
-          <LineChart data={revenueData}>
-            <CartesianGrid vertical={false} stroke="#2a2a3a" strokeDasharray="3 3" />
-            <XAxis dataKey="month" axisLine={false} tickLine={false} tick={{ fill: '#5a5a6e', fontSize: 12 }} />
-            <YAxis axisLine={false} tickLine={false} tick={{ fill: '#5a5a6e', fontSize: 12 }} tickFormatter={(v) => `${v / 1000}k`} />
-            <Tooltip content={<CustomLineTooltip />} />
-            <Line
-              type="monotone"
-              dataKey="revenue"
-              stroke="#c8ee44"
-              strokeWidth={2.5}
-              dot={{ fill: '#c8ee44', r: 4, strokeWidth: 0 }}
-              activeDot={{ fill: '#c8ee44', r: 6, strokeWidth: 2, stroke: '#0d0d14' }}
-            />
-          </LineChart>
-        </ResponsiveContainer>
-      </div>
-
-      {/* Recent Orders */}
-      <div className="bg-surface-card rounded-2xl border border-border-subtle">
-        <div className="flex items-center justify-between px-6 py-5">
-          <h3 className="text-text-primary font-semibold">Recent Order</h3>
-          <button className="text-text-muted hover:text-text-secondary transition">
-            <MoreHorizontal size={18} />
-          </button>
+      {/* Top Stores */}
+      <div className="bg-surface-card rounded-2xl border border-border-subtle mb-6">
+        <div className="px-4 sm:px-6 py-5">
+          <h3 className="text-text-primary font-semibold">Top Rated Stores</h3>
         </div>
         <div className="overflow-x-auto">
           <table className="min-w-full">
             <thead>
               <tr className="border-t border-b border-border-subtle">
-                <th className="px-6 py-3 text-left text-xs font-semibold text-text-muted uppercase tracking-wider">Product Name</th>
-                <th className="px-6 py-3 text-left text-xs font-semibold text-text-muted uppercase tracking-wider">ID Order</th>
-                <th className="px-6 py-3 text-left text-xs font-semibold text-text-muted uppercase tracking-wider">Customer</th>
-                <th className="px-6 py-3 text-left text-xs font-semibold text-text-muted uppercase tracking-wider">Price</th>
-                <th className="px-6 py-3 text-left text-xs font-semibold text-text-muted uppercase tracking-wider">Payment Method</th>
-                <th className="px-6 py-3 text-left text-xs font-semibold text-text-muted uppercase tracking-wider">Status</th>
+                <th className="px-4 sm:px-6 py-3 text-left text-xs font-semibold text-text-muted uppercase tracking-wider">Store</th>
+                <th className="px-4 sm:px-6 py-3 text-left text-xs font-semibold text-text-muted uppercase tracking-wider hidden sm:table-cell">Address</th>
+                <th className="px-4 sm:px-6 py-3 text-left text-xs font-semibold text-text-muted uppercase tracking-wider">Rating</th>
               </tr>
             </thead>
             <tbody>
-              {recentOrders.map((order) => (
-                <tr key={order.id} className="border-b border-border-subtle last:border-b-0 hover:bg-surface-hover transition">
-                  <td className="px-6 py-4 text-sm text-text-primary font-medium">{order.product}</td>
-                  <td className="px-6 py-4 text-sm text-text-secondary">{order.id}</td>
-                  <td className="px-6 py-4 text-sm text-text-secondary">{order.customer}</td>
-                  <td className="px-6 py-4 text-sm text-text-primary font-medium">{order.price}</td>
-                  <td className="px-6 py-4 text-sm text-text-secondary">{order.method}</td>
-                  <td className="px-6 py-4"><StatusBadge status={order.status} /></td>
+              {topStores.length === 0 ? (
+                <tr>
+                  <td colSpan={3} className="px-6 py-8 text-center text-text-muted text-sm">No stores yet</td>
                 </tr>
-              ))}
+              ) : (
+                topStores.map((store) => (
+                  <tr key={store.id} className="border-b border-border-subtle last:border-b-0 hover:bg-surface-hover transition">
+                    <td className="px-4 sm:px-6 py-4 text-sm text-text-primary font-medium">{store.name}</td>
+                    <td className="px-4 sm:px-6 py-4 text-sm text-text-secondary hidden sm:table-cell">{store.address}</td>
+                    <td className="px-4 sm:px-6 py-4 text-sm">
+                      {store.rating != null ? (
+                        <span className="flex items-center gap-1.5 text-accent font-semibold">
+                          <Star size={14} className="fill-accent" /> {store.rating} / 5
+                        </span>
+                      ) : (
+                        <span className="text-text-muted">No ratings</span>
+                      )}
+                    </td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      {/* Recent Users */}
+      <div className="bg-surface-card rounded-2xl border border-border-subtle">
+        <div className="px-4 sm:px-6 py-5">
+          <h3 className="text-text-primary font-semibold">Recent Users</h3>
+        </div>
+        <div className="overflow-x-auto">
+          <table className="min-w-full">
+            <thead>
+              <tr className="border-t border-b border-border-subtle">
+                <th className="px-4 sm:px-6 py-3 text-left text-xs font-semibold text-text-muted uppercase tracking-wider">Name</th>
+                <th className="px-4 sm:px-6 py-3 text-left text-xs font-semibold text-text-muted uppercase tracking-wider hidden sm:table-cell">Email</th>
+                <th className="px-4 sm:px-6 py-3 text-left text-xs font-semibold text-text-muted uppercase tracking-wider">Role</th>
+              </tr>
+            </thead>
+            <tbody>
+              {recentUsers.length === 0 ? (
+                <tr>
+                  <td colSpan={3} className="px-6 py-8 text-center text-text-muted text-sm">No users yet</td>
+                </tr>
+              ) : (
+                recentUsers.map((user) => (
+                  <tr key={user.id} className="border-b border-border-subtle last:border-b-0 hover:bg-surface-hover transition">
+                    <td className="px-4 sm:px-6 py-4 text-sm text-text-primary font-medium">{user.name}</td>
+                    <td className="px-4 sm:px-6 py-4 text-sm text-text-secondary hidden sm:table-cell">{user.email}</td>
+                    <td className="px-4 sm:px-6 py-4">
+                      <span className={`px-2.5 py-1 rounded-lg text-xs font-semibold ${
+                        user.role === 'ADMIN' ? 'bg-blue-500/15 text-blue-400'
+                        : user.role === 'STORE_OWNER' ? 'bg-amber-500/15 text-amber-400'
+                        : 'bg-emerald-500/15 text-emerald-400'
+                      }`}>
+                        {user.role.replace('_', ' ')}
+                      </span>
+                    </td>
+                  </tr>
+                ))
+              )}
             </tbody>
           </table>
         </div>

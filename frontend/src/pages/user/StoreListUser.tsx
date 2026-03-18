@@ -104,12 +104,12 @@ export default function StoreListUser() {
 
 function RatingButtons({ current, onRate }: { current: number | null; onRate: (v: number) => void }) {
   return (
-    <div className="flex gap-1.5">
+    <div className="flex gap-1">
       {[1, 2, 3, 4, 5].map((v) => (
         <button
           key={v}
           onClick={() => onRate(v)}
-          className={`w-8 h-8 rounded-lg text-xs font-bold transition flex items-center justify-center ${
+          className={`w-7 h-7 sm:w-8 sm:h-8 rounded-lg text-xs font-bold transition flex items-center justify-center ${
             current === v
               ? 'bg-accent text-surface'
               : 'bg-surface-hover text-text-secondary hover:bg-accent/20 hover:text-accent border border-border-subtle'

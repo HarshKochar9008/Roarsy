@@ -1,7 +1,8 @@
-import { useState, FormEvent } from 'react';
+import { useState } from 'react';
+import type { FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { User, Mail, Lock, MapPin, ArrowRight } from 'lucide-react';
+import { User, Mail, Lock, MapPin, ArrowRight, Eye, EyeOff } from 'lucide-react';
 
 export default function Signup() {
   const { signup } = useAuth();
@@ -55,7 +56,7 @@ export default function Signup() {
     <div className="min-h-screen flex items-center justify-center bg-surface px-4 py-8">
       <div className="w-full max-w-md">
         <div className="flex items-center justify-center mb-8">
-          <img src="/lgo.png" alt="Roarsy" className="h-16" />
+          <img src="/logo.png" alt="Roarsy" className="h-26 bg-transparent" />
         </div>
 
         <div className="bg-surface-card border border-border-subtle rounded-2xl p-8">
@@ -114,17 +115,29 @@ function Field({ icon, label, type = 'text', value, onChange, errors }: {
   icon: React.ReactNode; label: string; type?: string; value: string;
   onChange: (e: React.ChangeEvent<HTMLInputElement>) => void; errors?: string[];
 }) {
+  const [showPassword, setShowPassword] = useState(false);
+  const isPassword = type === 'password';
+
   return (
     <div>
       <label className="block text-sm font-medium text-text-secondary mb-1.5">{label}</label>
       <div className="relative">
         <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-text-muted">{icon}</span>
         <input
-          type={type}
+          type={isPassword && showPassword ? 'text' : type}
           value={value}
           onChange={onChange}
-          className="w-full bg-surface-input border border-border-subtle rounded-xl pl-10 pr-4 py-2.5 text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:border-accent/50 transition"
+          className={`w-full bg-surface-input border border-border-subtle rounded-xl pl-10 ${isPassword ? 'pr-10' : 'pr-4'} py-2.5 text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:border-accent/50 transition`}
         />
+        {isPassword && (
+          <button
+            type="button"
+            onClick={() => setShowPassword(!showPassword)}
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-text-muted hover:text-text-secondary transition"
+          >
+            {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+          </button>
+        )}
       </div>
       {errors?.map((e, i) => <p key={i} className="text-negative text-xs mt-1">{e}</p>)}
     </div>
