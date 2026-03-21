@@ -2,6 +2,8 @@
 
 Full-stack web app where users can rate stores. Built with **Express.js + PostgreSQL + Prisma** and **React + Tailwind CSS**.
 
+<img src="frontend/public/preview.png" alt="Roarsy Preview" width="100%" style="border-radius:12px;box-shadow:0 2px 12px 0 #0002;margin-bottom:24px" />
+
 ## Prerequisites
 
 - **Node.js** >= 18

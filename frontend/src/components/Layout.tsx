@@ -7,7 +7,6 @@ import {
   Store,
   Settings,
   LogOut,
-  ChevronDown,
   KeyRound,
   Menu,
   X,
@@ -162,7 +161,6 @@ export default function Layout({ children }: { children: ReactNode }) {
                 <p className="text-xs font-medium text-text-primary leading-none">{user?.name}</p>
                 <p className="text-[10px] text-text-muted mt-0.5 capitalize">{user?.role?.toLowerCase().replace('_', ' ')}</p>
               </div>
-              <ChevronDown size={14} className="text-text-muted hidden md:block" />
             </div>
           </div>
         </header>
