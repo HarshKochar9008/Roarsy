@@ -12,7 +12,6 @@ function qs(val: unknown): string | undefined {
   return typeof val === "string" ? val : undefined;
 }
 
-// Dashboard stats
 router.get("/dashboard", async (_req: Request, res: Response) => {
   const [totalUsers, totalStores, totalRatings] = await Promise.all([
     prisma.user.count(),
@@ -22,7 +21,6 @@ router.get("/dashboard", async (_req: Request, res: Response) => {
   res.json({ totalUsers, totalStores, totalRatings });
 });
 
-// List users with filter & sort
 router.get("/users", async (req: Request, res: Response) => {
   const { name, email, address, role, sortBy, order } = req.query;
 
@@ -55,7 +53,6 @@ router.get("/users", async (req: Request, res: Response) => {
   res.json(users);
 });
 
-// Get single user details
 router.get("/users/:id", async (req: Request, res: Response) => {
   const id = String(req.params.id);
   const user = await prisma.user.findUnique({
@@ -97,7 +94,6 @@ router.get("/users/:id", async (req: Request, res: Response) => {
   });
 });
 
-// Create user (admin or normal or store owner)
 router.post("/users", async (req: Request, res: Response) => {
   const parsed = createUserSchema.safeParse(req.body);
   if (!parsed.success) {
@@ -122,7 +118,6 @@ router.post("/users", async (req: Request, res: Response) => {
   res.status(201).json(user);
 });
 
-// List stores with filters
 router.get("/stores", async (req: Request, res: Response) => {
   const { name, email, address, sortBy, order } = req.query;
 
@@ -167,7 +162,6 @@ router.get("/stores", async (req: Request, res: Response) => {
   res.json(result);
 });
 
-// Create store
 router.post("/stores", async (req: Request, res: Response) => {
   const parsed = createStoreSchema.safeParse(req.body);
   if (!parsed.success) {

@@ -84,7 +84,6 @@ export default function NotificationPopup() {
       {open && (
         <div className="fixed inset-x-0 top-14 mx-2 sm:absolute sm:inset-x-auto sm:top-12 sm:right-0 sm:mx-0 sm:w-96 z-50">
           <div className="rounded-2xl border border-white/[0.08] bg-surface-card sm:bg-white/[0.04] backdrop-blur-2xl shadow-2xl overflow-hidden">
-            {/* Header */}
             <div className="flex items-center justify-between px-4 sm:px-5 py-4 border-b border-white/[0.06]">
               <div className="flex items-center gap-2">
                 <h3 className="text-sm font-semibold text-text-primary">Notifications</h3>
@@ -112,7 +111,6 @@ export default function NotificationPopup() {
               </div>
             </div>
 
-            {/* Notification list */}
             <div className="max-h-[60vh] sm:max-h-80 overflow-y-auto">
               {notifications.length === 0 ? (
                 <div className="py-12 text-center">
@@ -168,7 +166,6 @@ export default function NotificationPopup() {
               )}
             </div>
 
-            {/* Footer */}
             {notifications.length > 0 && (
               <div className="border-t border-white/[0.06] px-5 py-3">
                 <button

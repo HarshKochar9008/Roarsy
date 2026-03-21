@@ -33,7 +33,6 @@ function AppRoutes() {
         <ProtectedRoute><Settings /></ProtectedRoute>
       } />
 
-      {/* Admin routes */}
       <Route path="/admin" element={
         <ProtectedRoute roles={['ADMIN']}><AdminDashboard /></ProtectedRoute>
       } />
@@ -44,12 +43,10 @@ function AppRoutes() {
         <ProtectedRoute roles={['ADMIN']}><StoreList /></ProtectedRoute>
       } />
 
-      {/* Normal user routes */}
       <Route path="/stores" element={
         <ProtectedRoute roles={['USER']}><StoreListUser /></ProtectedRoute>
       } />
 
-      {/* Store owner routes */}
       <Route path="/owner" element={
         <ProtectedRoute roles={['STORE_OWNER']}><OwnerDashboard /></ProtectedRoute>
       } />

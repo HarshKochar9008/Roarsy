@@ -11,7 +11,6 @@ function qs(val: unknown): string | undefined {
   return typeof val === "string" ? val : undefined;
 }
 
-// Normal user: list all stores (with their own rating + overall avg)
 router.get("/", authorize("USER"), async (req: Request, res: Response) => {
   const { name, address, sortBy, order } = req.query;
   const userId = req.user!.userId;
@@ -67,7 +66,6 @@ router.get("/", authorize("USER"), async (req: Request, res: Response) => {
   res.json(result);
 });
 
-// Submit or update rating
 router.post(
   "/:storeId/rate",
   authorize("USER"),
@@ -97,7 +95,6 @@ router.post(
   }
 );
 
-// Store owner: dashboard
 router.get(
   "/owner/dashboard",
   authorize("STORE_OWNER"),

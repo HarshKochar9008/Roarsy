@@ -32,7 +32,7 @@ function loadSettings(): SettingsState {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) return { ...DEFAULT_SETTINGS, ...JSON.parse(saved) };
-  } catch { /* ignore */ }
+  } catch {}
   return DEFAULT_SETTINGS;
 }
 
@@ -108,7 +108,6 @@ export default function Settings() {
   return (
     <Layout>
       <div className="max-w-2xl mx-auto space-y-6">
-        {/* Profile Card */}
         <div className="bg-surface-card border border-border-subtle rounded-2xl p-4 sm:p-6">
           <div className="flex flex-col sm:flex-row sm:items-center gap-4">
             <div className="w-14 h-14 rounded-2xl bg-accent/15 flex items-center justify-center text-accent text-xl font-bold shrink-0">
@@ -139,7 +138,6 @@ export default function Settings() {
           </div>
         </div>
 
-        {/* Notifications */}
         <SectionCard title="Notifications">
           <Toggle
             icon={<Mail size={14} />}
@@ -157,7 +155,6 @@ export default function Settings() {
           />
         </SectionCard>
 
-        {/* Appearance */}
         <SectionCard title="Appearance">
           <div className="py-3">
             <p className="text-sm font-medium text-text-primary mb-1">Theme</p>
@@ -184,7 +181,6 @@ export default function Settings() {
           </div>
         </SectionCard>
 
-        {/* Actions */}
         <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3 pb-4">
           <button
             onClick={handleReset}

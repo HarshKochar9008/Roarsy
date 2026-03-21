@@ -136,7 +136,6 @@ export default function AdminDashboard() {
 
   return (
     <Layout>
-      {/* Stat Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 mb-6">
         <StatCard
           icon={<Users size={18} className="text-white" />}
@@ -172,9 +171,7 @@ export default function AdminDashboard() {
         />
       </div>
 
-      {/* Charts Row */}
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-5 mb-6">
-        {/* Rating Distribution - Bar Chart */}
         <div className="lg:col-span-3 bg-surface-card rounded-2xl p-4 sm:p-5 border border-border-subtle">
           <h3 className="text-text-primary font-semibold mb-6">Rating Distribution</h3>
           <ResponsiveContainer width="100%" height={220}>
@@ -188,7 +185,6 @@ export default function AdminDashboard() {
           </ResponsiveContainer>
         </div>
 
-        {/* User Roles - Donut Chart */}
         <div className="lg:col-span-2 bg-surface-card rounded-2xl p-4 sm:p-5 border border-border-subtle">
           <h3 className="text-text-primary font-semibold mb-6">User Roles</h3>
           <div className="flex items-center gap-6">
@@ -225,7 +221,6 @@ export default function AdminDashboard() {
         </div>
       </div>
 
-      {/* Top Stores */}
       <div className="bg-surface-card rounded-2xl border border-border-subtle mb-6">
         <div className="px-4 sm:px-6 py-5">
           <h3 className="text-text-primary font-semibold">Top Rated Stores</h3>
@@ -266,7 +261,6 @@ export default function AdminDashboard() {
         </div>
       </div>
 
-      {/* Recent Users */}
       <div className="bg-surface-card rounded-2xl border border-border-subtle">
         <div className="px-4 sm:px-6 py-5">
           <h3 className="text-text-primary font-semibold">Recent Users</h3>
